@@ -14,5 +14,5 @@
 - 收据链：`data/check-chain.jsonl` 与 `data/transition-chain.jsonl` 追加写；不得手改历史行；`env_digest` 随检查收据入链。
 - 遗忘：只走 `mem_forget.py` 四步；`TOMBSTONE` 行 `content` 为 null，墓碑凭证不可删、不可重建。
 - 边界：不做 RAG 接入、会话管理、企业 UI；<10 条事件任何比率必须报 `UNMEASURED`。
-- 三行签字待用户追签（`docs/SIGNOFF.md`）；未追签前按默认规则运行并在汇报中如实标注。
+- 三行签字已由用户于 2026-12-20 追签（`docs/SIGNOFF.md`，状态 `SIGNED`）；工具按已签规则运行。
 - 远程：`ssh://git@ssh.github.com:443/cangzeng/agent-memory-ledger.git`；提交身份 `cangzeng <66991650+cangzeng@users.noreply.github.com>`。

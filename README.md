@@ -70,4 +70,4 @@ RAG 接入、会话管理、企业 UI。本册是审计主干/法庭记录；产
 ## 状态
 
 - 执行端已建仓、四工具、毒化套件、守卫登记、字节核验全部通过。
-- 三行签字（状态机规则、`invalidation_reward` 归属、TOMBSTONE 不可删）见 `docs/SIGNOFF.md`，当前按常驻授权以默认规则运行，待用户追签。
+- 三行签字（状态机规则、`invalidation_reward` 归属、TOMBSTONE 不可删）见 `docs/SIGNOFF.md`，用户已于 2026-12-20 追签，状态 `SIGNED`。
