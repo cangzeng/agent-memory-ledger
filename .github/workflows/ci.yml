@@ -1,0 +1,25 @@
+name: memory-court-ci
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Byte-level verification
+        run: python tools/bytes_check.py --root .
+      - name: Poison suite (continuity / supersession / scope / baseline / tombstone / gate / explain)
+        run: python tests/poison_mem.py
+      - name: Guardedness registry audit
+        run: python tools/guardedness_audit.py --root .
+      - name: guard_dupe selftest
+        run: python tools/guard_dupe.py --selftest
+      - name: Row validity CI gate
+        run: python tools/mem_check.py --root .

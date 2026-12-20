@@ -1,0 +1,40 @@
+{
+  "schema": "machine-guardedness/v1",
+  "repo": "cangzeng/agent-memory-ledger",
+  "updated": "2026-12-20",
+  "properties": [
+    {
+      "id": "G-MEM-01",
+      "standard": "记得准",
+      "name": "session-boundary continuity and validity gate",
+      "guards": [
+        "tests/poison_mem.py#test_continuity",
+        "tests/poison_mem.py#test_check_gate"
+      ],
+      "kind": "adversarial-test",
+      "status": "active"
+    },
+    {
+      "id": "G-MEM-02",
+      "standard": "忘得掉",
+      "name": "supersession withholds old content and tombstone stays verifiable",
+      "guards": [
+        "tests/poison_mem.py#test_supersession",
+        "tests/poison_mem.py#test_forget_tombstone"
+      ],
+      "kind": "adversarial-test",
+      "status": "active"
+    },
+    {
+      "id": "G-MEM-03",
+      "standard": "说得清",
+      "name": "scope boundary and four-layer explanation",
+      "guards": [
+        "tests/poison_mem.py#test_scope_isolation",
+        "tests/poison_mem.py#test_explain_layers"
+      ],
+      "kind": "adversarial-test",
+      "status": "active"
+    }
+  ]
+}

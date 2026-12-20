@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/cangzeng/agent-memory-ledger/schema/memory-row-v1.schema.json",
+  "title": "memory-row/v1",
+  "description": "One memory is a claim on trial, not a retrieved object. A row carries source bytes, extraction fingerprint, adoption, per-row validity, append-only history and a permanent tombstone.",
+  "type": "object",
+  "required": [
+    "schema", "row_id", "topic", "version", "content", "content_sha256",
+    "scope", "origin", "extraction", "adoption", "validity", "status",
+    "invalidation_reward", "history", "tombstone"
+  ],
+  "properties": {
+    "schema": {"const": "memory-row/v1"},
+    "row_id": {"type": "string", "pattern": "^MEM-[0-9]{4}-[0-9]{4}$"},
+    "topic": {"type": "string", "minLength": 1},
+    "version": {"type": "integer", "minimum": 1},
+    "content": {"type": ["string", "null"], "description": "null only after TOMBSTONE"},
+    "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "scope": {"type": "string", "minLength": 1, "description": "e.g. customer:ACME/policy; never null"},
+    "origin": {
+      "type": "object",
+      "required": ["source_doc", "verbatim_span", "byte_offsets", "retrieved_at", "source_sha256"],
+      "properties": {
+        "source_doc": {"type": "string", "minLength": 1},
+        "verbatim_span": {"type": "string"},
+        "byte_offsets": {
+          "type": "array", "minItems": 2, "maxItems": 2,
+          "items": {"type": "integer", "minimum": 0}
+        },
+        "retrieved_at": {"type": "string", "minLength": 1},
+        "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "extraction": {
+      "type": "object",
+      "required": ["extractor", "prompt_sha256", "extracted_at"],
+      "properties": {
+        "extractor": {"type": "string", "minLength": 1},
+        "prompt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "extracted_at": {"type": "string", "minLength": 1}
+      }
+    },
+    "adoption": {
+      "type": "object",
+      "required": ["actor", "adopted_at", "content_sha256"],
+      "properties": {
+        "actor": {"type": "string", "minLength": 1},
+        "adopted_at": {"type": "string", "minLength": 1},
+        "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "validity": {
+      "type": "object",
+      "required": ["born_at", "valid_until", "invalidation_rule", "check_command"],
+      "properties": {
+        "born_at": {"type": "string", "minLength": 1},
+        "valid_until": {"type": ["string", "null"], "description": "ISO timestamp, null, or row-local predicate"},
+        "invalidation_rule": {"enum": ["superseded", "expired", "manual", "falsified"]},
+        "check_command": {"type": "string", "description": "row-local command that recomputes validity"}
+      }
+    },
+    "status": {"enum": ["ACTIVE", "SUSPECT", "DEGRADED", "INVALIDATED", "TOMBSTONE"]},
+    "invalidation_reward": {"type": ["string", "null"], "description": "actor credited with evidence that retired this row"},
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ts", "actor", "transition", "evidence_link"],
+        "properties": {
+          "ts": {"type": "string", "minLength": 1},
+          "actor": {"type": "string", "minLength": 1},
+          "transition": {"type": "string", "minLength": 1},
+          "evidence_link": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "tombstone": {
+      "anyOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["deleted_at", "approver", "content_sha256", "deletion_proof_sha256"],
+          "properties": {
+            "deleted_at": {"type": "string", "minLength": 1},
+            "approver": {"type": "string", "minLength": 1},
+            "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "deletion_proof_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "reason": {"type": "string"},
+            "evidence": {"type": "string"}
+          }
+        }
+      ]
+    }
+  }
+}
