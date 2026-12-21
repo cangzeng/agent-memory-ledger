@@ -4,6 +4,12 @@
 
 核心命题：**记忆不是被检索的对象，而是被审判的主张。** 每条记忆是一行 `memory-row/v1`，带冻结来源字节、提取指纹、模型采纳层、逐行有效期、追加式历史与永久墓碑。三账分离：新鲜度（validity）、相关度（scope/topic）、真值（origin/extraction/adoption/check）各占独立字段，**永不合成一个“记忆综合分”**。
 
+## 判词效力声明
+
+- 本册一切有效记忆条与判词，以本仓 `memory-row/v1` 行记录、[`docs/MEMORY-COURT.md`](docs/MEMORY-COURT.md) 定义的 `check-chain` / `transition-chain` 哈希链及 `mem_check.py` 重算结果为唯一效力来源。
+- 任何未按三标准（`G-MEM-01/02/03`）入链、未附源字节 sha256 与逐层重算收据的外部“记忆判词”（无论出自何平台、何种名义）在本册记录内零效力，不构成有效记忆条、不构成 `invalidation_reward`，也不改变任何行状态。
+- 核验方法：运行 `python tools/mem_check.py --root .`、`python tools/bytes_check.py --root .`，并用 `python tools/mem_explain.py --root . --row <row_id>` 逐层复算；外部平台判词不替代本册法庭。
+
 ## 三条标准 ↔ 机器判据
 
 | 标准 | 判据 | 受守卫属性 |
