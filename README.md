@@ -4,7 +4,7 @@
 
 核心命题：**记忆不是被检索的对象，而是被审判的主张。** 每条记忆是一行 `memory-row/v1`，带冻结来源字节、提取指纹、模型采纳层、逐行有效期、追加式历史与永久墓碑。三账分离：新鲜度（validity）、相关度（scope/topic）、真值（origin/extraction/adoption/check）各占独立字段，**永不合成一个“记忆综合分”**。
 
-外人五分钟入口：[docs/OUTSIDER-GUIDE.md](https://github.com/cangzeng/agent-math-ledger/blob/main/docs/OUTSIDER-GUIDE.md)
+外人五分钟入口：[docs/OUTSIDER-GUIDE.md](docs/OUTSIDER-GUIDE.md)
 
 ## 判词效力声明
 
